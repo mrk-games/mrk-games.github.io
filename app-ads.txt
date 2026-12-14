@@ -1,0 +1,4 @@
+# app-ads.txt for MRK Games (https://mrk-games.github.io)
+# When the AdMob publisher ID is ready, remove the "# " at the start of the last line
+# and replace pub-0000000000000000 with the real ID (AdMob > Settings > Account information).
+# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0

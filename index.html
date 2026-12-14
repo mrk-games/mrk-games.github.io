@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MRK Games</title>
+<meta name="description" content="MRK Games makes cozy mobile games. Merge Fluffhaven (머지 포근마을).">
+<link rel="icon" href="images/favicon.png">
+<link rel="stylesheet" href="site.css">
+<script>
+// 언어 고르기: 주소의 #en 또는 ?lang=en, 전에 고른 언어, 기기 언어 순서. 한국어가 아니면 영어.
+(function () {
+  var root = document.documentElement;
+  function set(lang) { root.classList.toggle('en', lang === 'en'); root.lang = lang; }
+  var q = location.search + location.hash, lang = null;
+  if (/lang=en|#en\b/.test(q)) lang = 'en'; else if (/lang=ko|#ko\b/.test(q)) lang = 'ko';
+  if (!lang) { try { lang = localStorage.getItem('lang'); } catch (e) {} }
+  if (!lang) lang = /^ko/i.test(navigator.language || '') ? 'ko' : 'en';
+  set(lang);
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-set]');
+    if (!b) return;
+    set(b.getAttribute('data-set'));
+    try { localStorage.setItem('lang', root.lang); } catch (err) {}
+  });
+})();
+</script>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <a class="brand" href="./"><img src="images/icon.png" alt="">MRK Games</a>
+    <div class="langs"><button data-set="ko">한국어</button><button data-set="en">English</button></div>
+  </header>
+
+  <section class="hero">
+    <h1>MRK Games</h1>
+    <p class="l-ko">엠알케이게임즈는 누구나 편하게 즐길 수 있는 포근한 모바일 게임을 만듭니다.</p>
+    <p class="l-en">MRK Games makes cozy mobile games that anyone can relax with.</p>
+  </section>
+
+  <section class="card game">
+    <img class="shot" src="images/game.jpg" alt="Merge Fluffhaven">
+    <div>
+      <div class="title">
+        <img src="images/icon.png" alt="">
+        <h2 class="l-ko">머지 포근마을<small>Merge Fluffhaven</small></h2>
+        <h2 class="l-en">Merge Fluffhaven<small>머지 포근마을</small></h2>
+      </div>
+      <p class="l-ko">같은 물건을 합쳐 더 좋은 물건을 만들고, 솜털 친구들의 주문을 들어주며 작은 마을을 꾸며 가는 머지 게임이에요.</p>
+      <p class="l-en">A cozy merge game. Combine matching items into better ones, fill orders for fluffy friends, and build up a little village.</p>
+      <!-- 스토어 링크: 출시 뒤 아래 span 두 줄을 <a class="store" href="플레이 스토어 주소">...</a>로 바꾼다 -->
+      <span class="store l-ko">구글 플레이 출시 준비 중</span>
+      <span class="store l-en">Coming soon to Google Play</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="l-ko">문의</h2>
+    <h2 class="l-en">Contact</h2>
+    <p class="l-ko">게임, 제휴, 개인정보에 관한 문의는 메일로 보내 주세요.</p>
+    <p class="l-en">For questions about our games, partnerships or privacy, please email us.</p>
+    <p class="mail"><a href="mailto:mrkgames.official@gmail.com">mrkgames.official@gmail.com</a></p>
+  </section>
+
+  <footer>
+    <a class="l-ko" href="privacy.html">개인정보 처리방침</a>
+    <a class="l-en" href="privacy.html">Privacy Policy</a>
+    <p>© 2026 MRK Games</p>
+  </footer>
+
+</div>
+</body>
+</html>
