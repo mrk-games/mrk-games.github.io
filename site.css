@@ -70,3 +70,37 @@ footer a { margin: 0 6px; }
   .game .shot { max-width: 240px; margin: 0 auto; }
   .hero h1 { font-size: 26px; }
 }
+
+/* 12/22 회사 홈페이지답게: 바탕은 흰색으로 비우고, 게임마다 자기 색 칸을 가진다 */
+:root { --ink: #232a4d; --soft: #646b88; --leaf: #232a4d; --line: #e3e6ee; }
+body { background: #fff; }
+.wrap { max-width: 980px; padding-top: 24px; }
+.wrap.doc, .doc .wrap { max-width: 760px; }
+.brand { font-size: 24px; gap: 9px; }
+.brand img { width: auto; height: 32px; border-radius: 0; }
+.langs button { border-color: var(--line); color: var(--ink); min-height: 36px; }
+html:not(.en) .langs [data-set="ko"], html.en .langs [data-set="en"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.hero { text-align: left; padding: 56px 0 20px; }
+.hero h1 { font-size: clamp(30px, 5.4vw, 50px); line-height: 1.22; letter-spacing: -.02em; }
+.card { border: 0; box-shadow: none; background: #f4f5f8; padding: 32px; }
+.game { grid-template-columns: 270px 1fr; gap: 36px; border-radius: 28px; }
+.game .shot { aspect-ratio: 3 / 4; object-fit: cover; }
+.game .title h2 { font-size: 27px; }
+.game .title img { width: 60px; height: 60px; }
+.fluff { background: #dff3ea; }
+.space { background: #3a1470; color: #fff; }
+.space .title small { color: #d9c8f5; }
+.store { background: rgba(255, 255, 255, .75); color: var(--ink); }
+.space .store { background: #ffcf3f; color: #2a0f52; }
+.docs { margin: 16px 0 0; font-size: 14px; }
+.docs a { margin-right: 14px; color: inherit; }
+@media (max-width: 640px) {
+  .hero { padding: 36px 0 8px; }
+  .card { padding: 20px; }
+  .game { grid-template-columns: 1fr; gap: 18px; }
+  .game .shot { max-width: none; aspect-ratio: 1 / 1; object-position: top; }
+  .game .shot[src*="game.jpg"] { object-position: 50% 78%; }
+}
+.store { display: inline-flex; align-items: center; gap: 10px; padding: 9px 18px 9px 12px; }
+.store img { width: 28px; height: 28px; display: block; }
+.brand img { height: 74px; }
