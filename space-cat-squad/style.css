@@ -19,3 +19,24 @@ th{background:var(--card);font-weight:600}
 td.n{color:var(--num);text-align:right;white-space:nowrap}
 mark{background:#ffd84a;color:#1a1a1a;padding:0 4px;border-radius:3px}
 th,td{word-break:keep-all;overflow-wrap:break-word}
+/* 폰에서는 네 칸짜리 표를 줄마다 카드로 쌓는다(칸이 좁아 한 줄에 두 글자씩 나오지 않게) */
+@media (max-width:640px){
+.cards tr:first-child{display:none}
+.cards tr{display:block;border:1px solid var(--line);border-radius:8px;margin:0 0 12px;overflow:hidden}
+.cards td{display:block;border:0;padding:4px 12px}
+.cards td:first-child{background:var(--card);font-weight:600;padding:8px 12px;margin-bottom:4px}
+.cards td:last-child{padding-bottom:10px}
+.cards td:not(:first-child)::before{display:block;color:var(--soft);font-size:13px;line-height:1.5}
+.why td:nth-child(2)::before{content:"왜 쓰나요"}
+.why td:nth-child(3)::before{content:"어디에 있나요"}
+.why td:nth-child(4)::before{content:"언제까지"}
+.who td:nth-child(2)::before{content:"하는 일"}
+.who td:nth-child(3)::before{content:"받는 정보"}
+.who td:nth-child(4)::before{content:"처리방침"}
+[lang=en] .why td:nth-child(2)::before{content:"Why"}
+[lang=en] .why td:nth-child(3)::before{content:"Where it is"}
+[lang=en] .why td:nth-child(4)::before{content:"How long"}
+[lang=en] .who td:nth-child(2)::before{content:"Service"}
+[lang=en] .who td:nth-child(3)::before{content:"Information"}
+[lang=en] .who td:nth-child(4)::before{content:"Policy"}
+}
